@@ -20,7 +20,7 @@ A working tool, built with Claude Code, that:
 | Items routed to a reviewer, each with a reason | 15 loan items, 5 bank items |
 | Balancing control | **Balanced to $0.00** |
 | Parallel run against the manual reconciliation | Agreed on 59 of 60. **The one difference was a human error the tool caught:** a $2,317 shortfall marked as paid |
-| Automated tests | 16 passing, one per real-world situation |
+| Automated tests | 19 passing, one per real-world situation |
 
 ## How I would take it live at CMI
 1. **Week 1:** Map the current reconciliation with Accounting; confirm rules and review thresholds with the COO.

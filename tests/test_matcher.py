@@ -3,6 +3,7 @@
 import pandas as pd
 import pytest
 
+from recon import config
 from recon.matcher import reconcile
 
 
@@ -86,6 +87,20 @@ def test_late_payment_needs_review_not_auto_match():
     r = reconcile(schedule(("L1", "2026-11-01", 5000.00)),
                   bank(("2026-11-20", 5000.00, "CHQ CMI-L1-202611")))
     assert status(r, "L1") == "MATCHED_REVIEW"
+
+
+@pytest.mark.parametrize("days_off, expected", [
+    (config.DATE_WINDOW_DAYS, "MATCHED"),             # last day of the window, after due date
+    (-config.DATE_WINDOW_DAYS, "MATCHED"),            # last day of the window, before due date
+    (config.DATE_WINDOW_DAYS + 1, "MATCHED_REVIEW"),  # one day past the window
+])
+def test_payment_on_last_day_of_date_window_still_matches(days_off, expected):
+    due = pd.Timestamp("2026-11-10")
+    posted = (due + pd.Timedelta(days=days_off)).strftime("%Y-%m-%d")
+    r = reconcile(schedule(("L1", "2026-11-10", 5000.00)),
+                  bank((posted, 5000.00, "EFT CMI-L1-202611")))
+    assert status(r, "L1") == expected
+    assert r.controls["balanced"]
 
 
 def test_no_reference_unique_fit_needs_review():

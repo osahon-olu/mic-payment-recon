@@ -64,14 +64,14 @@ You need Python 3.10 or newer.
 pip install -r requirements.txt
 python generate_data.py          # creates one month of made-up data in data/
 python run_recon.py --parallel-run
-python -m pytest                 # 16 tests, one per real-world situation
+python -m pytest                 # 19 tests, one per real-world situation
 ```
 
 The report appears in `output/`. A finished example is in [`docs/sample_report.xlsx`](docs/sample_report.xlsx), and a one-page summary is in [`EXEC_SUMMARY.md`](EXEC_SUMMARY.md).
 
 ## Tested situations
 
-`tests/test_matcher.py` covers exact matches, rounding, partial payments, overpayments, duplicates, split payments, NSF returns, late payments, deposits with no reference (both the clear case and the ambiguous one), missed payments, unknown money and fees, the audit log, missing columns, repeated references and a full sample month that must balance.
+`tests/test_matcher.py` covers exact matches, rounding, partial payments, overpayments, duplicates, split payments, NSF returns, late payments, payments on the last day of the date window (and one day past it), deposits with no reference (both the clear case and the ambiguous one), missed payments, unknown money and fees, the audit log, missing columns, repeated references and a full sample month that must balance.
 
 ## Connecting it to real systems (next steps)
 
